@@ -1,0 +1,203 @@
+.card {
+  position: relative;
+  width: 300px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.card-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+.card-text-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  text-align: center;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 6px;
+}
+.card-text-overlay h5 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px #000;
+}
+.card-title-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  padding: 10px 0;
+  text-shadow: 1px 1px 2px black;
+}
+#con1 {
+  background-color: #f8f9fa; /* light grey background */
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#con1 input {
+  min-width: 260px;
+  padding: 0.6rem;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+
+#con1 input:focus {
+  border-color: #0d6efd; /* Bootstrap blue */
+  outline: none;
+  box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
+}
+
+#con1 button {
+  min-width: 200px;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#con1 button:hover {
+  transform: translateY(-1px);
+}
+
+#destinations h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0d6efd; /* Bootstrap primary blue */
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+#destinations h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #0d6efd;
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 800px;
+}
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background-color: #f4f4f4;
+  z-index: 1;
+}
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#infoSection {
+  background: linear-gradient(to right, #f8fdff, #ffffff);
+}
+
+.about-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 50px 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease-in-out;
+}
+
+.about-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.about-card h3 {
+  color: #003566;
+  font-weight: 700;
+}
+
+.about-list {
+  list-style: none;
+  padding-left: 0;
+  font-size: 1.05rem;
+}
+
+.about-list li {
+  margin-bottom: 10px;
+  padding-left: 1.4em;
+  position: relative;
+  color: #333;
+}
+
+.about-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #00b4d8;
+  font-weight: bold;
+}
+
+
+/* Contact Section Styling */
+#contactSection {
+  background: linear-gradient(to right, #f0faff, #ffffff);
+  padding: 60px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.contact-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.contact-icon {
+  color: #00b4d8;
+}
+
+.contact-card .card-title {
+  font-weight: 600;
+  color: #003366;
+}
+
+.contact-card .card-text a {
+  color: #0077b6;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.contact-card .card-text a:hover {
+  text-decoration: underline;
+  color: #023e8a;
+}

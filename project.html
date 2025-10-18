@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Outfit Weather Recommender</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+    }
+    .jumbotron {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 0;
+      overflow: hidden;
+    }
+    .jumbotron::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 60, 120, 0.55);
+      z-index: 1;
+    }
+    .jumbotron-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .jumbotron h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+    }
+    .jumbotron p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+    .jumbotron .btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.2rem;
+      background: #ff9800;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      transition: background 0.2s;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .jumbotron .btn:hover {
+      background: #e65100;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 2rem 2.5rem;
+    }
+    h1, h2 {
+      color: #333;
+      margin-top: 0;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 5px 0 15px 0;
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background: #0077cc;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: #fafafa;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    canvas {
+      max-width: 400px;
+      margin: 20px auto;
+      display: block;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    @media (max-width: 800px) {
+      .container {
+        padding: 1rem;
+      }
+      .jumbotron h1 {
+        font-size: 2.5rem;
+      }
+      .jumbotron p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="jumbotron">
+    <div class="jumbotron-content">
+      <h1>Welcome to <span style="color:#ff9800;">WEZCOZ</span></h1>
+      <p>Know the weather, choose your outfit!</p>
+      <a href="#main" class="btn">Check Weather</a>
+    </div>
+  </div>
+  <div class="container" id="main">
+    <h1>Outfit Weather Recommender</h1>
+    <!-- Weather -->
+    <div>
+      <input type="text" id="cityInput" placeholder="Enter city..." />
+      <button onclick="getWeather()">Get Weather</button>
+      <div id="weatherInfo"></div>
+    </div>
+    <!-- Recommendation -->
+    <div>
+      <h2>Recommended Outfit</h2>
+      <div id="suggestedOutfit"></div>
+    </div>
+    <!-- Add Outfit -->
+    <div>
+      <h2> Add Outfit</h2>
+      <input type="text" id="outfitName" placeholder="Outfit Name" />
+      <select id="weatherType">
+        <option value="hot">Hot</option>
+        <option value="mild">Mild</option>
+        <option value="cold">Cold</option>
+        <option value="rainy">Rainy</option>
+      </select>
+      <button onclick="addOutfit()">Add Outfit</button>
+    </div>
+    <!-- Closet Table -->
+    <div>
+      <h2>Your Closet</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Outfit</th>
+            <th>Weather Type</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="closetTable"></tbody>
+      </table>
+    </div>
+    <!-- Charts -->
+    <div>
+      <h2>📊 Outfit Distribution</h2>
+      <canvas id="barChart"></canvas>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+  <script>
+    const apiKey = "YOUR_API_KEY"; // <-- Replace with your OpenWeatherMap API key
+    let closet = JSON.parse(localStorage.getItem("closet")) || [];
+    let barChartInstance, pieChartInstance;
+
+    function saveCloset() {
+      localStorage.setItem("closet", JSON.stringify(closet));
+      renderCloset();
+      drawCharts();
+    }
+
+    async function getWeatherdata(country){
+            try{
+                const res=await fetch('https://api.openweathermap.org/data/2.5/weather?q=${country}&appid=${API_KEY}&units=metric');
+                const API_KEY='26d0c9a29166d430e0a245552fa8c404';
+                const json=await res.json()
+
+                return{
+                    name:json.name,
+                    temp:json.main.temp,
+                    humidity:json.main.humidity,
+                    pressure:json.main.pressure,
+                    icon:json.weather[0].icon,
+                }
+            }catch(error){
+                alert('Error Fetching data')
+            }
+        }
+    function recommendOutfit(temp, condition) {
+      let type = "";
+      if (condition.includes("rain")) type = "rainy";
+      else if (temp < 15) type = "cold";
+      else if (temp >= 15 && temp <= 25) type = "mild";
+      else type = "hot";
+      const match = closet.filter(item => item.weather === type);
+      const suggestions = match.map(item => `• ${item.name}`).join("<br>");
+      document.getElementById("suggestedOutfit").innerHTML = suggestions || "No matching outfits. Add some!";
+    }
+
+    function addOutfit() {
+      const name = document.getElementById("outfitName").value.trim();
+      const weather = document.getElementById("weatherType").value;
+      if (!name) return alert("Enter an outfit name.");
+      closet.push({ name, weather });
+      saveCloset();
+      document.getElementById("outfitName").value = "";
+    }
+
+    function deleteOutfit(index) {
+      closet.splice(index, 1);
+      saveCloset();
+    }
+
+    function renderCloset() {
+      const table = document.getElementById("closetTable");
+      table.innerHTML = "";
+      closet.forEach((item, i) => {
+        table.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.weather.charAt(0).toUpperCase() + item.weather.slice(1)}</td>
+            <td><button onclick="deleteOutfit(${i})">Delete</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function drawCharts() {
+      const counts = { hot: 0, mild: 0, cold: 0, rainy: 0 };
+      closet.forEach(item => counts[item.weather]++);
+      const labels = Object.keys(counts);
+      const data = Object.values(counts);
+
+      // Destroy previous charts if exist
+      if (barChartInstance) barChartInstance.destroy();
+      if (pieChartInstance) pieChartInstance.destroy();
+
+      // Bar chart
+      barChartInstance = new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Outfits by Weather Type',
+            data,
+            backgroundColor: ['#ffadad', '#ffd6a5', '#caffbf', '#9bf6ff']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Pie chart
+      pieChartInstance = new Chart(document.getElementById("pieChart"), {
+        type: 'pie',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Outfits Share',
+            data,
+            backgroundColor: ['#ffadad', '#ffd6a5', '#caffbf', '#9bf6ff']
+          }]
+        }
+      });
+    }
+
+    // Initial render
+    renderCloset();
+    drawCharts();
+  </script>
+</body>
+</html>

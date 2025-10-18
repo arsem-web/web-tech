@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <style>
+        body {
+  font-family: sans-serif;
+  padding: 2rem;
+  background: #f2f2f2;
+}
+
+form {
+  margin-bottom: 1rem;
+}
+
+input, button {
+  padding: 0.5rem;
+  margin: 0.3rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+}
+
+canvas {
+  background: white;
+  padding: 1rem;
+}
+
+    </style>
+  <h1>🎬 Movie Manager</h1>
+
+  <form id="movieForm">
+    <input type="text" id="title" placeholder="Title" required />
+    <input type="text" id="genre" placeholder="Genre" required />
+    <input type="number" id="year" placeholder="Year" required />
+    <button type="submit">Add Movie</button>
+  </form>
+<form id="movieForm">
+  <input type="text" id="searchTitle" placeholder="Search Movie Title" required />
+  <button type="submit">Search & Add</button>
+</form>
+
+  <table id="movieTable">
+    <thead>
+      <tr>
+        <th>Title</th><th>Genre</th><th>Year</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <canvas id="genreChart" width="400" height="200"></canvas>
+
+  <script src="script.js">
+    
+const form = document.getElementById("movieForm");
+const tableBody = document.querySelector("#movieTable tbody");
+const chartCanvas = document.getElementById("genreChart");
+let movies = JSON.parse(localStorage.getItem("movies")) || [];
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderMovies();
+  renderChart();
+  handleCookie();
+});
+
+// === CRUD ===
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const title = document.getElementById("title").value;
+  const genre = document.getElementById("genre").value;
+  const year = document.getElementById("year").value;
+
+  if (title && genre && year) {
+    movies.push({ title, genre, year });
+    localStorage.setItem("movies", JSON.stringify(movies));
+    renderMovies();
+    renderChart();
+    alert("✅ Movie added!");
+    form.reset();
+  }
+});
+
+
+function renderMovies() {
+  tableBody.innerHTML = "";
+  movies.forEach((movie, index) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${movie.title}</td>
+      <td>${movie.genre}</td>
+      <td>${movie.year}</td>
+      <td>
+        <button onclick="deleteMovie(${index})">Delete</button>
+      </td>
+    `;
+    tableBody.appendChild(row);
+  });
+}
+
+function deleteMovie(index) {
+  if (confirm("❌ Delete this movie?")) {
+    movies.splice(index, 1);
+    localStorage.setItem("movies", JSON.stringify(movies));
+    renderMovies();
+    renderChart();
+  }
+}
+
+// === CHART ===
+let chart;
+
+function renderChart() {
+  const genreCount = {};
+  movies.forEach(({ genre }) => {
+    genreCount[genre] = (genreCount[genre] || 0) + 1;
+  });
+
+  const data = {
+    labels: Object.keys(genreCount),
+    datasets: [{
+      label: "Genre Distribution",
+      data: Object.values(genreCount),
+      backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56", "#8BC34A", "#FF9800"],
+    }],
+  };
+
+  if (chart) chart.destroy();
+  chart = new Chart(chartCanvas, {
+    type: "pie",
+    data,
+  });
+}
+
+// === COOKIE ===
+function handleCookie() {
+  if (!document.cookie.includes("visited=true")) {
+    alert("🍿 Welcome to Movie Manager!");
+    document.cookie = "visited=true; max-age=86400"; // 1 day
+  }
+}const form = document.getElementById("movieForm");
+const tableBody = document.querySelector("#movieTable tbody");
+const chartCanvas = document.getElementById("genreChart");
+let movies = JSON.parse(localStorage.getItem("movies")) || [];
+let chart;
+
+// === Event Listeners ===
+document.addEventListener("DOMContentLoaded", () => {
+  renderMovies();
+  renderChart();
+  handleCookie();
+});
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const searchTitle = document.getElementById("searchTitle").value.trim();
+  if (!searchTitle) return;
+
+  const movieData = await fetchMovieFromAPI(searchTitle);
+  if (movieData && movieData.Response === "True") {
+    const movie = {
+      title: movieData.Title,
+      genre: movieData.Genre.split(",")[0] || "Unknown",
+      year: movieData.Year,
+    };
+    movies.push(movie);
+    localStorage.setItem("movies", JSON.stringify(movies));
+    renderMovies();
+    renderChart();
+    alert("✅ Movie added from OMDb!");
+    form.reset();
+  } else {
+    alert("❌ Movie not found!");
+  }
+});
+
+// === OMDb API ===
+async function fetchMovieFromAPI(title) {
+  const apiKey = "YOUR_API_KEY_HERE"; // Replace with your OMDb API key
+  const url = `https://www.omdbapi.com/?apikey=${apiKey}&t=${encodeURIComponent(title)}`;
+  try {
+    const res = await fetch(url);
+    return await res.json();
+  } catch (error) {
+    console.error("API fetch failed:", error);
+    alert("⚠️ Error fetching from OMDb.");
+    return null;
+  }
+}
+
+// === Chart ===
+function renderChart() {
+  const genreCount = {};
+  movies.forEach(({ genre }) => {
+    genreCount[genre] = (genreCount[genre] || 0) + 1;
+  });
+
+  const data = {
+    labels: Object.keys(genreCount),
+    datasets: [{
+      label: "Genre Distribution",
+      data: Object.values(genreCount),
+      backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56", "#8BC34A", "#FF9800"],
+    }],
+  };
+
+  if (chart) chart.destroy();
+  chart = new Chart(chartCanvas, {
+    type: "pie",
+    data,
+  });
+}
+
+// === Table + Delete ===
+function renderMovies() {
+  tableBody.innerHTML = "";
+  movies.forEach((movie, index) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${movie.title}</td>
+      <td>${movie.genre}</td>
+      <td>${movie.year}</td>
+      <td>
+        <button onclick="deleteMovie(${index})">Delete</button>
+      </td>
+    `;
+    tableBody.appendChild(row);
+  });
+}
+
+function deleteMovie(index) {
+  if (confirm("❌ Delete this movie?")) {
+    movies.splice(index, 1);
+    localStorage.setItem("movies", JSON.stringify(movies));
+    renderMovies();
+    renderChart();
+  }
+}
+
+// === Cookie Popup ===
+function handleCookie() {
+  if (!document.cookie.includes("visited=true")) {
+    alert("🍿 Welcome to Movie Manager!");
+    document.cookie = "visited=true; max-age=86400";
+  }
+}
+
+
+  </script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Movie Recap Generator</title>
+</head>
+<body>
+  <h1>Movie Recap Generator</h1>
+  <input type="text" id="movieTitle" placeholder="Enter movie title" />
+  <button onclick="generateRecap()">Get Recap</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function generateRecap() {
+      const movieTitle = document.getElementById('movieTitle').value;
+      const output = document.getElementById('output');
+
+      output.textContent = "Generating recap...";
+
+      const apiKey = "YOUR_OPENAI_API_KEY"; // Warning: Don't use this way in production
+
+      const response = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: "gpt-4",
+          messages: [
+            { role: "system", content: "You are a helpful assistant that gives clear and complete movie recaps." },
+            { role: "user", content:ync function generateRecap() {
+      const movieTitle = do}
+          ],
+          temperature: 0.7,
+          max_tokens: 500
+        })
+      });
+
+      const data = await response.json();
+      output.textContent = data.choices?.[0]?.message?.content || "Something went wrong.";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> clothing Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+    
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    .hero {
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiMTew4sdEYZNmhSU2G2zoPyP_A3CQ3mlGlBM8cApu49vWMZ3PtWyBcTyB_vUwSukwgno&usqp=CAU') center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero .btn {
+      background-color:#fff ;
+      color: #000;
+      border: none;
+      padding: 12px 30px;
+      font-weight: bold;
+    }
+
+    .product-img {
+      width: 100%;
+      height: auto;
+    }
+
+    .category-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .section-title {
+      margin: 60px 0 30px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 6px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+
+<!-- As a heading -->
+<nav class="navbar bg-body-tertiary">
+  <div class="container-fluid">
+    <span class="navbar-brand mb-0 h1">CLOTHING</span>
+  </div>
+</nav>
+</nav>
+
+
+<section class="hero ">
+  <div>
+
+    <h1 class="display-5">CHECK OUR BESTSELLER</h1>
+    <p> Elevet your look.</p>
+    <a href="#" class="btn mt-3" >SHOP NOW</a>
+  </div>
+</section>
+    <div id="shopGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;"></div>
+<div class="container" id = 'cartContainer' ></div>
+<div class ="container" id="dashboard"> </div>
+<table class ="table table-striped table-bordered" id="Table">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Category</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="productList"></tbody>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+const url = 'https://fakestoreapi.com/products';
+fetch(url)
+  .then(res => res.json())
+  .then(products => {
+     const grid = document.getElementById("shopGrid");
+   products.forEach(prod => {
+    const card = document.createElement("div");
+      
+        card.className = "card";
+        card.style.borderRadius = "10px";
+        card.style.boxShadow = "0 2px 8px #0001";
+        card.style.padding = "1rem";
+        card.style.textAlign = "center";
+
+       let img = document.createElement("img");
+        img.src = prod.image;
+        img.className = "product-img";
+        img.style.width = "80px";
+        img.style.height = "80px";
+        img.style.objectFit = "contain";
+        img.style.marginBottom = "10px";
+
+      let title = document.createElement("h5");
+      title.textContent = prod.title;
+      title.style.fontSize = "16px";
+      title.style.marginBottom = "10px";
+      title.style.fontWeight = "bold";
+
+      let price = document.createElement("p");
+      price.textContent = `$${prod.price}`; 
+
+          let button = document.createElement("button");
+      button.className = "btn btn-warning";
+        button.textContent = "Add to Cart";
+        button.onclick = () => {
+            saveToLocalStorage()
+               alert(`Added ${prod.title} to cart!`);
+               renderCart();
+
+        };
+    
+        card.appendChild(img);
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(button); 
+        
+         grid.appendChild(card);   
+
+    }
+    )}
+    )   
+  function renderCart() {
+    // Clear previous content (if any)
+    const Container = document.getElementById("cartContainer");
+  
+
+    // Create title
+    const title = document.createElement("h2");
+    title.textContent = "Show Cart";
+    title.className = "section-title";
+
+    // Create container
+    const icontainer = document.createElement("div");
+    icontainer.id = "cartContainer";
+    icontainer.className = "container mt-4";
+
+    const cart = JSON.parse(localStorage.getItem("cart"));
+
+    if (cart && cart.length > 0) {
+      cart.forEach((item, i) => {
+        const cartItem = document.createElement("div");
+        cartItem.className = "card";
+        cartItem.style.padding = "1rem";
+        cartItem.style.marginTop = "20px";
+
+        cartItem.innerHTML = `
+          <h5>${item.title}</h5>
+          <p>Price: $${item.price}</p>
+          <img src="${item.image}" class="product-img" alt="${item.title}" style="width: 100px;">
+        `;
+
+        // Remove Button
+        const removeButton = document.createElement("button");
+        removeButton.className = "btn btn-danger";
+        removeButton.textContent = "Remove";
+        removeButton.onclick = () => {
+          cart.splice(i, 1);
+          saveToLocalStorage(cart);
+          renderCart();
+          alert(`Removed ${item.title} from cart!`);
+        };
+
+        // Update Button
+        const updateButton = document.createElement("button");
+        updateButton.className = "btn btn-info";
+        updateButton.textContent = "Update";
+        updateButton.style.marginLeft = "10px";
+        updateButton.onclick = () => {
+          const newInput = document.createElement("input");
+          newInput.value = item.title;
+          newInput.className = "form-control mt-2";
+
+          const saveBtn = document.createElement("button");
+          saveBtn.textContent = "Save";
+          saveBtn.className = "btn btn-success mt-2";
+          saveBtn.onclick = () => {
+            if (newInput.value.trim() !== "") {
+              cart[i].title = newInput.value;
+              saveToLocalStorage(cart);
+              renderCart();
+            }
+          };
+
+          cartItem.appendChild(newInput);
+          cartItem.appendChild(saveBtn);
+        };
+
+        cartItem.appendChild(removeButton);
+        cartItem.appendChild(updateButton);
+        container.appendChild(cartItem);
+      });
+    } else {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.textContent = "No items in cart.";
+      container.appendChild(emptyMessage);
+    }
+
+    document.body.appendChild(title);
+    document.body.appendChild(container);
+  }
+
+  function saveToLocalStorage(cart) {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  // Run on load
+  document.addEventListener("DOMContentLoaded", renderCart);
+
+  const button = dociment.getElementById("dashbordButton");
+  button.onclick = () => {
+    const dashboard = document.getElementById("dashboard");
+    const table = document.getElementById("Table");
+    dashboard.style.display = "block";
+    table.style.display = "none";
+    
+
+
+    function drawCharts() {
+      const counts = { hot: 0, mild: 0, cold: 0, rainy: 0 };
+      closet.forEach(item => counts[item.weather]++);
+      const labels = Object.keys(counts);
+      const data = Object.values(counts);
+
+      // Destroy previous charts if exist
+      if (barChartInstance) barChartInstance.destroy();
+      if (pieChartInstance) pieChartInstance.destroy();
+
+      // Bar chart
+      barChartInstance = new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+          labels : $prodd.catagories
+          datasets: [{
+            label: 'Outfits by Weather Type',
+            data,
+            backgroundColor: ['#ffadad', '#ffd6a5', '#caffbf', '#9bf6ff']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Pie chart
+      pieChartInstance = new Chart(document.getElementById("pieChart"), {
+        type: 'pie',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Outfits Share',
+            data,
+            backgroundColor: ['#ffadad', '#ffd6a5', '#caffbf', '#9bf6ff']
+          }]
+        }
+      });
+    }
+
+</script>
+</body>
+</html>

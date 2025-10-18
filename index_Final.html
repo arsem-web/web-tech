@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap Card Layout</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="/DataTables/datatables.css" />
+    <link rel="stylesheet" href="//cdn.datatables.net/2.3.1/css/dataTables.dataTables.min.css"/>
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="//cdn.datatables.net/2.3.1/js/dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"crossorigin="anonymous"></script>
+  </head>
+  <body>
+   
+<section id="home" class="hero-section text-white"  style="background-image: url('front final.jpg'); background-size: cover; background-position: center;background-repeat: no-repeat; background-attachment: fixed;height: 100vh; position: relative; ">
+ <!-- Navbar -->
+   
+      <nav class="navbar navbar-expand-lg navbar-dark px-4 py-3" style="z-index: 2; position: relative">
+        <div class="container-fluid">
+          <a class="navbar-brand fw-bold text-white" href="#">TravelSite</a>
+          <button class="navbar-toggler"type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link active text-white" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white" href="#destinations">Destinations</a>
+              </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#infoSection">About us</a></li>
+           <li class="nav-item">
+                 <a class="nav-link text-white" href="#contactSection">Contact</a>
+                </li>
+
+          </ul>
+          </div>
+        </div>
+      </nav>
+      <div class="container d-flex flex-column justify-content-center align-items-center text-center"style="height: calc(100vh - 80px); position: relative; z-index: 2" ><h1 class="display-4 fw-bold">
+          Adventure awaits. Let's discover the world together!
+        </h1>
+      </div>
+    </section>
+
+    <!-- Destination Cards -->
+     <div id="destinations" class="container my-5">
+    <div class="container my-5">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Ready to pick your next destination?</h2>
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-4">
+  <div class="card">
+    <img src="china2.jpg" class="card-img" alt="China" />
+    <div class="card-title-overlay">CHINA</div>
+  </div>
+  <div class="card">
+    <img src="france pic.jpg" class="card-img" alt="France" />
+    <div class="card-title-overlay">FRANCE</div>
+  </div>
+  <div class="card">
+    <img src="dubai pic.jpg" class="card-img" alt="Dubai" />
+    <div class="card-title-overlay">DUBAI</div>
+  </div>
+  <div class="card">
+    <img src="greece pic.jpg" class="card-img" alt="Greece" />
+    <div class="card-title-overlay">GREECE</div>
+  </div>
+  <div class="card">
+    <img src="zanzibar pic.jpg" class="card-img" alt="Zanzibar" />
+    <div class="card-title-overlay">ZANZIBAR</div>
+  </div>
+  <div class="card">
+    <img src="turkey pic.jpg" class="card-img" alt="Turkey" />
+    <div class="card-title-overlay">TURKEY</div>
+  </div>
+  <div class="card">
+    <img src="mexico.jpg" class="card-img" alt="Mexico" />
+    <div class="card-title-overlay">MEXICO</div>
+  </div>
+  <div class="card">
+    <img src="new zealand.avif" class="card-img" alt="New Zealand" />
+    <div class="card-title-overlay">NEW ZEALAND</div>
+  </div>
+  <div class="card">
+    <img src="maldives pic.jpg" class="card-img" alt="Maldives" />
+    <div class="card-title-overlay">MALDIVES</div>
+  </div>
+  <div class="card">
+    <img src="korea pic.jpg" class="card-img" alt="Korea" />
+    <div class="card-title-overlay">KOREA</div>
+  </div>
+  <div class="card">
+    <img src="kenya.webp" class="card-img" alt="Kenya" />
+    <div class="card-title-overlay">KENYA</div>
+  </div>
+  <div class="card">
+    <img src="italy.jpg" class="card-img" alt="italy" />
+    <div class="card-title-overlay">ITALY</div>
+  </div>
+  <div class="card">
+    <img src="germeny.jpeg" class="card-img" alt="germeny" />
+    <div class="card-title-overlay">GERMENY</div>
+  </div>
+</div>
+</div>
+
+    <!-- Inputs + Buttons -->
+    <div class="container d-flex flex-column align-items-center gap-3 my-5" id="con1"></div>
+
+   
+<div class="modal fade" id="destinationInfoModal" tabindex="-1" aria-labelledby="destinationInfoLabel" aria-hidden="true">
+  <div class="modal-dialog"> 
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="destinationInfoLabel">Destination Information</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label" for="countryInput">Country</label>
+          <input type="text" class="form-control" id="countryInput" placeholder="Enter country name">
+        </div>
+        <button type="button" class="btn btn-primary" id="getCountryInfoBtn">Get Weather Info</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Weather API Script -->
+<script>
+  const getCountryInfoBtn = document.getElementById("getCountryInfoBtn");
+
+  getCountryInfoBtn.onclick = function () {
+    const country = document.getElementById("countryInput").value;
+
+    if (!country) {
+      alert("Please enter a country name.");
+      return;
+    }
+
+    fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(country)}`)
+      .then((geoRes) => geoRes.json())
+      .then((geo) => {
+        if (!geo.results || geo.results.length === 0) {
+          alert("Country not found.");
+          throw new Error("No country data");
+        }
+
+        const { latitude, longitude, name, country: countryName } = geo.results[0];
+
+        return fetch( `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true` )
+          .then((weatherRes) => weatherRes.json())
+          .then((weather) => {
+            const { temperature, windspeed, weathercode } = weather.current_weather;
+
+            const weatherInfo = { name,countryName, temperature, windspeed, weathercode, };
+
+            alert(
+              `🌍 Weather in ${name}, ${countryName}:\n\n` +
+              `🌡 Temp: ${temperature} °C\n💨 Wind Speed: ${windspeed} km/h\n📊 Weather Code: ${weathercode}`
+            );
+          });
+      })
+      .catch((error) => {
+        console.error(error);
+        alert("Something went wrong. Please try again.");
+      });
+  };
+</script>
+
+    
+
+<h2 class="text-center">Customer's Data</h2>
+<div id="tableContainer" style="display: none" class="container my-4">
+  <div class="table-container">
+    <table id="myTable" class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Country</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Transaction History Button BELOW the table -->
+  <div class="d-flex justify-content-center mt-3">
+    <button id="transactionHistoryBtn" class="btn btn-info">
+      Transaction History
+    </button>
+  </div>
+</div>
+
+<!-- table hidden -->
+<div class="container my-5"id="chartContainer"style="display: none; max-width: 600px">
+  <h3 class="text-center mb-4">Transaction History</h3>
+  <canvas id="myChart"></canvas>
+</div>
+
+
+<script>
+  // Load customer data from localStorage keza pagu lay load yemiyareg
+  function loadCustomerData() {
+    const savedData = localStorage.getItem('customerData');
+    if (savedData) {
+      const customerData = JSON.parse(savedData);
+      if (customerData.length > 0) {
+        document.getElementById("tableContainer").style.display = "block";
+        initializeDataTable();
+        
+        customerData.forEach((customer, index) => {
+          const deleteButton = `<button class="btn btn-danger btn-sm delete-btn">Delete</button>`;
+          dataTable.row.add([
+            index + 1,
+            customer.name,
+            customer.email,
+            customer.country,
+            customer.date,
+            deleteButton,
+          ]).draw();
+        });
+        
+        // Attach delete event to all delete buttons
+        document.querySelectorAll(".delete-btn").forEach((btn) => {
+          btn.onclick = function () {
+            const row = btn.closest("tr");
+            dataTable.row(row).remove().draw();
+            saveCustomerData(); // Update localStorage after deletion
+          };
+        });
+      }
+    }
+  }
+
+  // Save customer data to localStorage
+  function saveCustomerData() {
+    if (dataTable) {
+      const allData = dataTable.rows().data().toArray();
+      const customerData = allData.map(row => ({
+        name: row[1],
+        email: row[2],
+        country: row[3],
+        date: row[4]
+      }));
+      localStorage.setItem('customerData', JSON.stringify(customerData));
+    }
+  }
+
+  // Initialize DataTable
+  function initializeDataTable() {
+    if (!dataTable) {
+      dataTable = new DataTable("#myTable", {
+        paging: false,
+        searching: false,
+        info: false,
+      });
+    }
+  }
+
+  const inputName = document.createElement("input");
+  inputName.type = "text";
+  inputName.id = "nameInput";
+  inputName.placeholder = "Name";
+  inputName.className = "form-control";
+
+  const inputEmail = document.createElement("input");
+  inputEmail.type = "email";
+  inputEmail.id = "emailInput";
+  inputEmail.placeholder = "Email";
+  inputEmail.className = "form-control";
+
+  const inputGroupNameEmail = document.createElement("div");
+  inputGroupNameEmail.className = "d-flex gap-2 mb-3";
+  inputGroupNameEmail.appendChild(inputName);
+  inputGroupNameEmail.appendChild(inputEmail);
+
+  const inputDate = document.createElement("input");
+  inputDate.type = "date";
+  inputDate.id = "whenInput";
+  inputDate.className = "form-control";
+
+  const inputGroupDate = document.createElement("div");
+  inputGroupDate.className = "d-flex gap-2";
+  inputGroupDate.appendChild(inputDate);
+
+  const inputWhere = document.createElement("input");
+  inputWhere.placeholder = "Where?";
+  inputWhere.id = "whereInput";
+  inputWhere.className = "form-control";
+
+  const inputGroupWhere = document.createElement("div");
+  inputGroupWhere.className = "d-flex gap-2";
+  inputGroupWhere.appendChild(inputWhere);
+
+  const btnAddDestination = document.createElement("button");
+  btnAddDestination.innerHTML = "Add Destination";
+  btnAddDestination.className = "btn btn-primary";
+
+  const btnMoreInfo = document.createElement("button");
+  btnMoreInfo.innerHTML = "More Information about my destination";
+  btnMoreInfo.className = "btn btn-outline-info";
+
+  const con1 = document.getElementById("con1");
+  con1.appendChild(inputGroupNameEmail);
+  con1.appendChild(inputGroupDate);
+  con1.appendChild(inputGroupWhere);
+  con1.appendChild(btnAddDestination);
+  con1.appendChild(btnMoreInfo);
+
+  // Modal show
+  btnMoreInfo.onclick = showDestinationModal;
+  function showDestinationModal() {
+    const modal = new bootstrap.Modal(document.getElementById("destinationInfoModal"));
+    modal.show();
+  }
+
+  let dataTable;
+
+  // Load any existing customer data when page loads
+  document.addEventListener('DOMContentLoaded', loadCustomerData);
+
+  btnAddDestination.addEventListener("click", () => {
+    const name = document.getElementById("nameInput").value;
+    const email = document.getElementById("emailInput").value;
+    const date = document.getElementById("whenInput").value;
+    const country = document.getElementById("whereInput").value;
+
+    if (!name || !email || !date || !country) {
+      alert("Please enter name, email, date, and country.");
+      return;
+    }
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const selectedDate = new Date(date);
+
+    if (selectedDate < today) {
+      alert("This is a past date.");
+      return;
+    }
+
+    alert("Successfully booked!");
+
+    document.getElementById("tableContainer").style.display = "block";
+
+    if (!dataTable) {
+      initializeDataTable();
+    }
+
+    const deleteButton = `<button class="btn btn-danger btn-sm delete-btn">Delete</button>`;
+
+    dataTable.row.add([
+      dataTable.rows().count() + 1,
+      name,
+      email,
+      country,
+      date,
+      deleteButton,
+    ]).draw();
+
+   
+    saveCustomerData();
+
+    const newDeleteBtn = document.querySelector("#myTable tr:last-child .delete-btn");
+    newDeleteBtn.onclick = function () {
+      const row = newDeleteBtn.closest("tr");
+      dataTable.row(row).remove().draw();
+      saveCustomerData(); // Update localStorage after deletion
+    };
+
+    // Clear the form inputs
+    document.getElementById("nameInput").value = "";
+    document.getElementById("emailInput").value = "";
+    document.getElementById("whenInput").value = "";
+    document.getElementById("whereInput").value = "";
+  });
+
+  // Chart
+  const ctx = document.getElementById("myChart");
+  const data = {
+    labels: [],
+    datasets: [
+      {
+        label: "My First Dataset",
+        data: [],
+        backgroundColor: [
+          "rgb(255, 99, 132)",
+          "rgb(54, 162, 235)",
+          "rgb(255, 205, 86)",
+          "rgb(75, 192, 192)",
+          "rgb(153, 102, 255)",
+          "rgb(255, 159, 64)",
+        ],
+        hoverOffset: 4,
+      },
+    ],
+  };
+  const config = { type: "pie", data: data };
+  const myChart = new Chart(ctx, config);
+
+  const btnTransactionHistory = document.getElementById("transactionHistoryBtn");
+
+  btnTransactionHistory.addEventListener("click", () => {
+    if (!dataTable || dataTable.rows().count() === 0) {
+      alert("No transaction data yet!");
+      return;
+    }
+
+    const allData = dataTable.rows().data().toArray();
+
+    const countryCount = {};
+    allData.forEach((row) => {
+      const country = row[3];
+      countryCount[country] = (countryCount[country] || 0) + 1;
+    });
+
+    const labels = Object.keys(countryCount);
+    const counts = Object.values(countryCount);
+
+    myChart.data.labels = labels;
+    myChart.data.datasets[0].data = counts;
+
+    document.getElementById("chartContainer").style.display = "block";
+    myChart.update();
+  });
+</script>
+
+
+  
+
+    <!-- Text Section Below Pie Chart -->
+<section class="container my-5" id="infoSection">
+  <div class="about-card p-4">
+    <h3 class="text-center mb-4">More About Your Journey</h3>
+
+    <p class="lead text-center">
+      Whether you're seeking adventure, relaxation, or cultural discovery, we're here to help you find your perfect destination. TravelSite is made up of passionate travelers, storytellers, and destination experts who are committed to curating unforgettable travel experiences.
+    </p>
+
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <h5 class="fw-bold mb-3">🌍 Why Travel With Us?</h5>
+        <ul class="about-list">
+          <li>✨ Personalized travel planning tailored to your preferences</li>
+          <li>🧭 Expert recommendations and insider tips</li>
+          <li>🔒 Hassle-free booking with 100% transparency</li>
+          <li>💬 Friendly support before, during, and after your trip</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <img src="front2.jpg" alt="Travel adventure" class="img-fluid rounded shadow-sm" />
+      </div>
+    </div>
+
+    <p class="text-muted text-center mt-4">
+      Stay tuned for travel tips, cultural insights, and destination highlights right here.
+    </p>
+  </div>
+</section>
+<section id="contactSection" class="container my-5">
+  <h3 class="text-center mb-4">Contact Us</h3>
+  <div class="row justify-content-center g-4">
+    <!-- Email Card -->
+    <div class="col-md-4">
+      <div class="card contact-card text-center p-4">
+        <div class="card-body">
+          <i class="fas fa-envelope fa-2x mb-3 contact-icon"></i>
+          <h5 class="card-title">Email</h5>
+          <p class="card-text">
+            <a href="mailto:travelsite@gmail.com">travelsite@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram Card -->
+    <div class="col-md-4">
+      <div class="card contact-card text-center p-4">
+        <div class="card-body">
+          <i class="fab fa-instagram fa-2x mb-3 contact-icon"></i>
+          <h5 class="card-title">Instagram</h5>
+          <p class="card-text">
+            <a href="https://instagram.com/travelpage" target="_blank">@travelsite</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facebook Card -->
+    <div class="col-md-4">
+      <div class="card contact-card text-center p-4">
+        <div class="card-body">
+          <i class="fab fa-facebook fa-2x mb-3 contact-icon"></i>
+          <h5 class="card-title">Facebook</h5>
+          <p class="card-text">
+            <a href="https://facebook.com/travelpage" target="_blank">facebook.com/travelsite</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

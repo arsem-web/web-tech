@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    , initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>first text </h1>
+
+    <button id="btn">Click me</button>
+    <p id="text">This is a paragraph.</p>
+
+
+</body>
+
+<script>
+     function deleteText(){
+        const text = document.getElementById('text');
+        text.remove();
+     }
+    btn.addEventListner('click', function() {
+        deleteText();
+    })
+
+</script>
+</html>

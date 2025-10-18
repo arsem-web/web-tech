@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coffee Landing Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .navbar {
+      background-color: #000;
+    }
+    .nav-link {
+      color: white !important;
+      margin-left: 1rem;
+    }
+    .hero {
+        background-image: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93');
+      padding: 4rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-text {
+      max-width: 500px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+    .btn-order {
+      background-color: white;
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      transition: 0.3s ease;
+    }
+    .btn-order:hover {
+      background-color: orange;
+      color: white;
+    }
+    .coffee-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand text-white" href="#">Coffee.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon bg-light"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="container hero" >  
+    <div class="hero-text">
+      <h1>Start Your Day With A Fresh Coffee</h1>
+      <p>Coffee is a popular and beloved beverage enjoyed by people around the world.</p>
+      <button class="btn btn-order mt-3">Order Now</button>
+    </div>
+    <div class ="conainer col md-6"></div>
+      
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const url = 'https://api.sampleapis.com/coffee/hot';
+fetch(url)
+  .then(response => response.json())
+  .then(data => {
+    // Create a row to hold the cards
+    const row = document.createElement('div');
+    row.className = 'row mt-5';
+
+    data.forEach(coffee => {
+      // Card column
+      const col = document.createElement('div');
+      col.className = 'col-md-4 mb-4';
+
+      // Card
+      const card = document.createElement('div');
+      card.className = 'card h-100';
+
+      // Image
+      const img = document.createElement('img');
+      img.src = coffee.image;
+      img.className = 'card-img-top coffee-img';
+      img.alt = coffee.title;
+
+      // Card body
+      const cardBody = document.createElement('div');
+      cardBody.className = 'card-body';
+
+      // Title
+      const title = document.createElement('h5');
+      title.className = 'card-title';
+      title.textContent = coffee.title;
+
+      // Description
+      const desc = document.createElement('p');
+      desc.className = 'card-text';
+      desc.textContent = coffee.description || 'No description available.';
+
+      // Assemble card
+      cardBody.appendChild(title);
+      cardBody.appendChild(desc);
+      card.appendChild(img);
+      card.appendChild(cardBody);
+      col.appendChild(card);
+      row.appendChild(col);
+    });
+
+    // Append row to the main container (after hero section)
+    document.body.appendChild(row);
+  });
+</script>
+
+</body>
+</html>
